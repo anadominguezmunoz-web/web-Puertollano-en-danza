@@ -80,6 +80,7 @@
   h2{font-weight:800;font-size:clamp(24px,2.8vw,32px);line-height:1.15;text-transform:uppercase;margin:0 0 20px;letter-spacing:.01em}
   h3{font-weight:700;font-size:15px;letter-spacing:.05em;text-transform:uppercase;line-height:1.3;margin:0 0 8px}
   .texto{max-width:760px;color:var(--suave)}
+  .mail-linea{white-space:nowrap;font-weight:700;overflow-wrap:normal}
   .dos{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 
   .tarjetas{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--linea);border:1px solid var(--linea)}
@@ -116,6 +117,25 @@
   .bloque.destacado h3{font-size:19px;margin-bottom:10px}
   .bloque.destacado a:not(.btn){color:#fff}
   .bloque.destacado .ico{width:64px;height:64px;font-size:28px}
+  .lugar-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:stretch}
+  .mapa{width:100%;min-height:300px;height:100%;border:1px solid var(--linea);filter:grayscale(1) contrast(1.05);display:block}
+  /* Franja del lema */
+  .lema-franja{background:#0b0b0b;color:#fff;text-align:center;padding:70px 0}
+  .lema-franja p{margin:0;font-weight:900;text-transform:uppercase;line-height:1.05;font-size:clamp(30px,6vw,72px);letter-spacing:.02em}
+  .lema-franja p span{display:inline-block;background:#fff;color:#0b0b0b;padding:0 .18em;margin:0 .05em}
+  /* Botón de música (reproduce musica.mp3 dentro de la web; apagado al entrar) */
+  .musica{position:fixed;right:18px;bottom:18px;z-index:20;display:inline-flex;align-items:center;gap:10px;background:#0b0b0b;color:#fff;border:1.5px solid #fff;padding:10px 16px 10px 10px;font:700 11px/1 "Montserrat",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+  .musica:hover{background:#fff;color:#0b0b0b}
+  .musica .nota{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#0b0b0b;font-size:11px}
+  .musica:hover .nota{background:#0b0b0b;color:#fff}
+  .musica .ondas{display:inline-flex;gap:2px;align-items:flex-end;height:12px;width:10px}
+  .musica .ondas i{display:block;width:2px;height:4px;background:currentColor}
+  .musica.sonando .ondas i{animation:onda 1s ease-in-out infinite}
+  .musica.sonando .ondas i:nth-child(2){animation-delay:.2s}
+  .musica.sonando .ondas i:nth-child(3){animation-delay:.4s}
+  @keyframes onda{0%,100%{height:4px}50%{height:12px}}
+  @media (prefers-reduced-motion:reduce){.musica.sonando .ondas i{animation:none;height:10px}}
+  @media (max-width:600px){.musica{right:12px;bottom:12px;padding:8px 12px 8px 8px;font-size:10px}.lema-franja{padding:50px 0}}
   .contacto{text-align:center}
   .contacto p{color:var(--suave);max-width:40em;margin:0 auto 18px}
   .contacto .mail{font-weight:800;font-size:clamp(16px,2vw,21px);text-decoration:none;border-bottom:2px solid var(--blanco)}
@@ -145,6 +165,8 @@
     .dos,footer .cols{grid-template-columns:1fr}
     .franja{height:44vh}
     .insta-grid{grid-template-columns:1fr;gap:36px}
+    .lugar-grid{grid-template-columns:1fr}
+    .mapa{min-height:260px}
     section{padding:60px 0}
   }
   @media (max-width:600px){
@@ -170,6 +192,7 @@
     .cuota{padding:26px 20px}
     .cuota .precio{font-size:60px}
     .contacto .mail{font-size:18px}
+    .mail-linea{font-size:clamp(12px,3.9vw,15px)}
     .redes{font-size:11px;padding:12px 18px}
     .mosaico .logo-redondo{width:100px;height:100px;padding:7px}
   }
@@ -251,6 +274,11 @@
   </div>
 </section>
 
+<!-- ============ LEMA ============ -->
+<section class="lema-franja" aria-label="Nuestro lema">
+  <div class="wrap"><p>Comunidad<br><span>en movimiento</span></p></div>
+</section>
+
 <!-- ============ HAZTE SOCIO ============ -->
 <section id="socios" class="claro">
   <div class="wrap dos">
@@ -258,7 +286,9 @@
       <p class="titulo"><span class="tag">Hazte socio/a</span></p>
       <h2>Únete a Puertollano en Danza</h2>
       <p class="texto">La asociación está abierta a cualquier persona interesada en la danza, sin límite de edad y sin necesidad de experiencia.</p>
-      <p class="texto">Escríbenos a <a href="mailto:asociacionpuertollanoendanza@gmail.com">asociacionpuertollanoendanza<wbr>@gmail.com</a> o por Instagram y te explicamos cómo darte de alta.</p>
+      <p class="texto">Escríbenos y te explicamos cómo darte de alta:</p>
+      <p class="texto"><a class="mail-linea" href="mailto:asociacionpuertollanoendanza@gmail.com">asociacionpuertollanoendanza@gmail.com</a></p>
+      <p class="texto">o por Instagram en <a href="https://www.instagram.com/acpuertollanoendanza/" target="_blank" rel="noopener">@acpuertollanoendanza</a>.</p>
     </div>
     <div class="cuota">
       <span class="tag">Cuota anual</span>
@@ -277,13 +307,16 @@
   <div class="wrap">
     <p class="titulo"><span class="tag">¿Dónde estamos?</span></p>
     <h2>Te esperamos en el Conservatorio</h2>
-    <div class="bloque">
-      <div class="ico">⌖</div>
-      <div>
-        <h3>Conservatorio Profesional de Danza «José Granero»</h3>
-        <p>Puertollano (Ciudad Real)</p>
-        <p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=Conservatorio+Profesional+de+Danza+Jos%C3%A9+Granero+Puertollano">Ver en el mapa →</a></p>
+    <div class="lugar-grid">
+      <div class="bloque">
+        <div class="ico">⌖</div>
+        <div>
+          <h3>Conservatorio Profesional de Danza «José Granero»</h3>
+          <p>Calle de Malagón<br>13500 Puertollano (Ciudad Real)</p>
+          <p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&amp;query=38.705727%2C-4.109046" target="_blank" rel="noopener">Cómo llegar →</a></p>
+        </div>
       </div>
+      <iframe class="mapa" src="https://www.openstreetmap.org/export/embed.html?bbox=-4.113046%2C38.703327%2C-4.105046%2C38.708127&amp;layer=mapnik&amp;marker=38.705727%2C-4.109046" title="Mapa: Conservatorio Profesional de Danza José Granero, Puertollano" loading="lazy"></iframe>
     </div>
   </div>
 </section>
@@ -302,10 +335,10 @@
       </a>
     </div>
     <a class="mosaico" href="https://www.instagram.com/acpuertollanoendanza/" target="_blank" rel="noopener" aria-label="Ir a nuestro Instagram">
-      <img src="foto-portada.jpg" alt="" loading="lazy">
-      <img src="foto-puntas.jpg" alt="" loading="lazy">
-      <img src="foto-flamenco.jpg" alt="" loading="lazy">
-      <img src="foto-siluetas.jpg" alt="" loading="lazy">
+      <img src="foto-mosaico-brazos.jpg" alt="" loading="lazy">
+      <img src="foto-mosaico-escenario.jpg" alt="" loading="lazy">
+      <img src="foto-mosaico-pareja.jpg" alt="" loading="lazy">
+      <img src="foto-mosaico-siluetas.jpg" alt="" loading="lazy">
       <img class="logo-redondo" src="logo.png" alt="Logotipo circular de Puertollano en Danza">
     </a>
   </div>
@@ -341,9 +374,26 @@
       </div>
     </div>
     <!-- PATROCINIO AYUNTAMIENTO: si se concede la subvención municipal, añadir aquí el logo y el texto que exijan las bases -->
-    <div class="pie-final">© 2026 Puertollano en Danza</div>
+    <div class="pie-final">© 2026 Puertollano en Danza · Música: «Documentary Background», de Lexin_Music (<a href="https://pixabay.com/music/" target="_blank" rel="noopener">Pixabay</a>)</div>
   </div>
 </footer>
+
+<!-- ============ MÚSICA ============ -->
+<!-- Suena solo si la persona pulsa el botón. Para cambiar la canción, sustituye el archivo musica.mp3 -->
+<audio id="audio" src="musica.mp3" preload="none" loop></audio>
+<button class="musica" id="btnMusica" type="button" aria-pressed="false">
+  <span class="nota" id="icoMusica">▶</span><span id="txtMusica">Escuchar música</span><span class="ondas" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+<script>
+  (function(){
+    var a=document.getElementById('audio'), b=document.getElementById('btnMusica'),
+        ico=document.getElementById('icoMusica'), txt=document.getElementById('txtMusica');
+    a.volume=0.6;
+    function pintar(on){ b.classList.toggle('sonando',on); b.setAttribute('aria-pressed',on); ico.textContent=on?'❚❚':'▶'; txt.textContent=on?'Pausar música':'Escuchar música'; }
+    b.addEventListener('click',function(){ if(a.paused){ a.play().then(function(){pintar(true)}).catch(function(){pintar(false)}); } else { a.pause(); pintar(false); } });
+    a.addEventListener('pause',function(){pintar(false)});
+  })();
+</script>
 
 </body>
 </html>
